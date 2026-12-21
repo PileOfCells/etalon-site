@@ -1,0 +1,693 @@
+{
+  "plan_id": "20261220T084437Z-cc7bfa",
+  "label": "étape 6 : chronométrage v1 au repos, une mesure à la fois",
+  "cpus": [
+    0
+  ],
+  "driver_cpus": [
+    8
+  ],
+  "players": [
+    "gnubg:0ply",
+    "gnubg:1ply",
+    "gnubg:2ply",
+    "gnubg:3ply",
+    "opensage:1ply",
+    "opensage:2ply",
+    "opensage:3ply",
+    "opensage:4ply",
+    "opensage:1T",
+    "opensage:2T",
+    "opensage:3T",
+    "opensage3:1ply",
+    "opensage3:2ply",
+    "opensage3:3ply",
+    "opensage3:4ply",
+    "opensage3:1T",
+    "opensage3:2T",
+    "opensage3:3T",
+    "grebe:quick",
+    "grebe:smart",
+    "gammonnet:instant",
+    "gammonnet:normal",
+    "gammonnet:thorough"
+  ],
+  "rounds": 2,
+  "calibration": {},
+  "runs": {
+    "opensage:3T": {
+      "1": {
+        "timing_id": "20261220T084437Z-96c7c1",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261220T143838Z-5e8b7f",
+        "cpu": 0
+      }
+    },
+    "opensage3:3T": {
+      "1": {
+        "timing_id": "20261220T104625Z-34dcbc",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261220T164028Z-438f32",
+        "cpu": 0
+      }
+    },
+    "opensage:4ply": {
+      "1": {
+        "timing_id": "20261220T203207Z-ec154c",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261220T210710Z-1a5d40",
+        "cpu": 0
+      }
+    },
+    "opensage3:4ply": {
+      "1": {
+        "timing_id": "20261220T205920Z-3b4d42",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261220T213426Z-2f8516",
+        "cpu": 0
+      }
+    },
+    "grebe:smart": {
+      "1": {
+        "timing_id": "20261220T214217Z-f38079",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261220T215220Z-2d05ff",
+        "cpu": 0
+      }
+    },
+    "opensage:2T": {
+      "1": {
+        "timing_id": "20261220T220220Z-cce3e7",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261220T234443Z-742e86",
+        "cpu": 0
+      }
+    },
+    "opensage3:2T": {
+      "1": {
+        "timing_id": "20261220T223240Z-72bc74",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T001503Z-5eba2b",
+        "cpu": 0
+      }
+    },
+    "gammonnet:thorough": {
+      "1": {
+        "timing_id": "20261221T012706Z-b5aef4",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T014316Z-b9be92",
+        "cpu": 0
+      }
+    },
+    "gnubg:3ply": {
+      "1": {
+        "timing_id": "20261221T015924Z-612608",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T020257Z-a2c7e8",
+        "cpu": 0
+      }
+    },
+    "gammonnet:normal": {
+      "1": {
+        "timing_id": "20261221T020630Z-7d2c31",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T021340Z-914e6a",
+        "cpu": 0
+      }
+    },
+    "opensage:1T": {
+      "1": {
+        "timing_id": "20261221T022052Z-12b6ac",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T023348Z-9ff7d7",
+        "cpu": 0
+      }
+    },
+    "opensage3:1T": {
+      "1": {
+        "timing_id": "20261221T022457Z-fb5b8d",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T023752Z-441184",
+        "cpu": 0
+      }
+    },
+    "grebe:quick": {
+      "1": {
+        "timing_id": "20261221T024642Z-485f20",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T024828Z-d14ec4",
+        "cpu": 0
+      }
+    },
+    "opensage:3ply": {
+      "1": {
+        "timing_id": "20261221T025014Z-abb46d",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025215Z-31c486",
+        "cpu": 0
+      }
+    },
+    "opensage3:3ply": {
+      "1": {
+        "timing_id": "20261221T025147Z-650fd8",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025348Z-5b5309",
+        "cpu": 0
+      }
+    },
+    "gnubg:2ply": {
+      "1": {
+        "timing_id": "20261221T025417Z-112175",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025436Z-cb1a7e",
+        "cpu": 0
+      }
+    },
+    "opensage:2ply": {
+      "1": {
+        "timing_id": "20261221T025455Z-ee3ef9",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025506Z-cb9e5f",
+        "cpu": 0
+      }
+    },
+    "opensage3:2ply": {
+      "1": {
+        "timing_id": "20261221T025503Z-dc6f30",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025513Z-17ce7d",
+        "cpu": 0
+      }
+    },
+    "gnubg:1ply": {
+      "1": {
+        "timing_id": "20261221T025516Z-3dcb71",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025518Z-7393c7",
+        "cpu": 0
+      }
+    },
+    "gammonnet:instant": {
+      "1": {
+        "timing_id": "20261221T025519Z-115781",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025530Z-3a39e6",
+        "cpu": 0
+      }
+    },
+    "opensage:1ply": {
+      "1": {
+        "timing_id": "20261221T025542Z-47f0a3",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025543Z-5f5305",
+        "cpu": 0
+      }
+    },
+    "opensage3:1ply": {
+      "1": {
+        "timing_id": "20261221T025542Z-b8254b",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025543Z-c74bb2",
+        "cpu": 0
+      }
+    },
+    "gnubg:0ply": {
+      "1": {
+        "timing_id": "20261221T025544Z-72d467",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261221T025544Z-7b65b4",
+        "cpu": 0
+      }
+    }
+  },
+  "started_utc": "2026-12-20T08:44:37.199619+00:00",
+  "git": {
+    "commit": "54ab22d743d1a92576e0234d5d0769922e1d2f11",
+    "dirty": true
+  },
+  "table": {
+    "gnubg:0ply": {
+      "means_ms": [
+        0.0360471905,
+        0.03586123
+      ],
+      "medians_ms": [
+        0.025939,
+        0.025979
+      ],
+      "null_ms": [
+        0.004353,
+        0.0043835
+      ],
+      "mean_gap": 0.005172148093560159,
+      "median_gap": 0.0015408914056781221,
+      "concordant": true,
+      "cost_ms": 0.03595421025
+    },
+    "gnubg:1ply": {
+      "means_ms": [
+        0.49996138050000005,
+        0.5011520015
+      ],
+      "medians_ms": [
+        0.197517,
+        0.2003925
+      ],
+      "null_ms": [
+        0.004328,
+        0.003917
+      ],
+      "mean_gap": 0.002378593716570662,
+      "median_gap": 0.014453035175083796,
+      "concordant": true,
+      "cost_ms": 0.5005566910000001
+    },
+    "gnubg:2ply": {
+      "means_ms": [
+        8.954291435,
+        8.974219363
+      ],
+      "medians_ms": [
+        2.9140795,
+        2.891561
+      ],
+      "null_ms": [
+        0.004428,
+        0.004408
+      ],
+      "mean_gap": 0.0022230433106828467,
+      "median_gap": 0.0077574558741624906,
+      "concordant": true,
+      "cost_ms": 8.964255398999999
+    },
+    "gnubg:3ply": {
+      "means_ms": [
+        100.34667172149999,
+        100.4031640515
+      ],
+      "medians_ms": [
+        24.8589155,
+        24.8996765
+      ],
+      "null_ms": [
+        0.004378,
+        0.004388
+      ],
+      "mean_gap": 0.0005628132125985006,
+      "median_gap": 0.0016383502169837675,
+      "concordant": true,
+      "cost_ms": 100.37491788649999
+    },
+    "opensage:1ply": {
+      "means_ms": [
+        0.0791644915,
+        0.0829329225
+      ],
+      "medians_ms": [
+        0.038813,
+        0.0406965
+      ],
+      "null_ms": [
+        0.004258,
+        0.004198
+      ],
+      "mean_gap": 0.04649588055735427,
+      "median_gap": 0.04737798627836916,
+      "concordant": true,
+      "cost_ms": 0.081048707
+    },
+    "opensage:2ply": {
+      "means_ms": [
+        2.5840947914999997,
+        2.594744538
+      ],
+      "medians_ms": [
+        0.303421,
+        0.305434
+      ],
+      "null_ms": [
+        0.0046935,
+        0.00486
+      ],
+      "mean_gap": 0.004112792779392362,
+      "median_gap": 0.0066124118221907915,
+      "concordant": true,
+      "cost_ms": 2.58941966475
+    },
+    "opensage:3ply": {
+      "means_ms": [
+        42.952552408,
+        43.0305680435
+      ],
+      "medians_ms": [
+        4.217584,
+        4.232257
+      ],
+      "null_ms": [
+        0.0047795,
+        0.004789
+      ],
+      "mean_gap": 0.0018146732775068427,
+      "median_gap": 0.0034729647575615376,
+      "concordant": true,
+      "cost_ms": 42.99156022575
+    },
+    "opensage:4ply": {
+      "means_ms": [
+        774.15973631,
+        775.501279131
+      ],
+      "medians_ms": [
+        79.005043,
+        79.344203
+      ],
+      "null_ms": [
+        0.0048935,
+        0.004878
+      ],
+      "mean_gap": 0.001731401651887463,
+      "median_gap": 0.004283695799852341,
+      "concordant": true,
+      "cost_ms": 774.8305077205
+    },
+    "opensage:1T": {
+      "means_ms": [
+        116.5916639005,
+        116.296232897
+      ],
+      "medians_ms": [
+        76.445002,
+        76.591181
+      ],
+      "null_ms": [
+        0.004228,
+        0.004258
+      ],
+      "mean_gap": 0.002537109120418409,
+      "median_gap": 0.0019103848140279822,
+      "concordant": true,
+      "cost_ms": 116.44394839875
+    },
+    "opensage:2T": {
+      "means_ms": [
+        868.2346073185,
+        868.1187157015
+      ],
+      "medians_ms": [
+        631.9122895,
+        634.8413915
+      ],
+      "null_ms": [
+        0.004213,
+        0.004298
+      ],
+      "mean_gap": 0.00013348851925876554,
+      "median_gap": 0.004624580206765459,
+      "concordant": true,
+      "cost_ms": 868.17666151
+    },
+    "opensage:3T": {
+      "means_ms": [
+        3492.4242190105,
+        3492.9376511765
+      ],
+      "medians_ms": [
+        2454.0351485,
+        2449.093722
+      ],
+      "null_ms": [
+        0.0043035,
+        0.004178
+      ],
+      "mean_gap": 0.0001470023101282962,
+      "median_gap": 0.0020156217103451854,
+      "concordant": true,
+      "cost_ms": 3492.6809350935
+    },
+    "opensage3:1ply": {
+      "means_ms": [
+        0.0621976195,
+        0.0619126395
+      ],
+      "medians_ms": [
+        0.03173,
+        0.0313585
+      ],
+      "null_ms": [
+        0.004258,
+        0.004268
+      ],
+      "mean_gap": 0.004592368145811445,
+      "median_gap": 0.011777106762722329,
+      "concordant": true,
+      "cost_ms": 0.0620551295
+    },
+    "opensage3:2ply": {
+      "means_ms": [
+        1.3596215875,
+        1.3621059845
+      ],
+      "medians_ms": [
+        0.8823025,
+        0.883917
+      ],
+      "null_ms": [
+        0.004298,
+        0.004288
+      ],
+      "mean_gap": 0.0018256029924218575,
+      "median_gap": 0.0018281985902657775,
+      "concordant": true,
+      "cost_ms": 1.360863786
+    },
+    "opensage3:3ply": {
+      "means_ms": [
+        13.4519077135,
+        13.465319692500001
+      ],
+      "medians_ms": [
+        7.3587215,
+        7.345801
+      ],
+      "null_ms": [
+        0.004178,
+        0.004368
+      ],
+      "mean_gap": 0.0009965349549345545,
+      "median_gap": 0.0017573505022009236,
+      "concordant": true,
+      "cost_ms": 13.458613703000001
+    },
+    "opensage3:4ply": {
+      "means_ms": [
+        221.73512325049998,
+        222.004808737
+      ],
+      "medians_ms": [
+        121.114904,
+        121.2382625
+      ],
+      "null_ms": [
+        0.0041725,
+        0.004308
+      ],
+      "mean_gap": 0.001215511460923044,
+      "median_gap": 0.001018006092361158,
+      "concordant": true,
+      "cost_ms": 221.86996599375
+    },
+    "opensage3:1T": {
+      "means_ms": [
+        251.3594376995,
+        251.154267749
+      ],
+      "medians_ms": [
+        158.7730725,
+        158.5504365
+      ],
+      "null_ms": [
+        0.004248,
+        0.004303
+      ],
+      "mean_gap": 0.0008165745462280526,
+      "median_gap": 0.001403211509299317,
+      "concordant": true,
+      "cost_ms": 251.25685272425
+    },
+    "opensage3:2T": {
+      "means_ms": [
+        2051.500026707,
+        2051.161528326
+      ],
+      "medians_ms": [
+        1409.2036585,
+        1407.863519
+      ],
+      "null_ms": [
+        0.004268,
+        0.0042025
+      ],
+      "mean_gap": 0.0001650140409875526,
+      "median_gap": 0.0009514430544672927,
+      "concordant": true,
+      "cost_ms": 2051.3307775165
+    },
+    "opensage3:3T": {
+      "means_ms": [
+        6593.1599884914995,
+        6577.0310244135
+      ],
+      "medians_ms": [
+        4475.8333315,
+        4465.7005235
+      ],
+      "null_ms": [
+        0.004258,
+        0.004253
+      ],
+      "mean_gap": 0.0024493136146917583,
+      "median_gap": 0.0022664585661293785,
+      "concordant": true,
+      "cost_ms": 6585.0955064525
+    },
+    "grebe:quick": {
+      "means_ms": [
+        45.536914918,
+        45.557230739
+      ],
+      "medians_ms": [
+        29.625536,
+        29.6085545
+      ],
+      "null_ms": [
+        0.0116315,
+        0.0117375
+      ],
+      "mean_gap": 0.00044604010177542774,
+      "median_gap": 0.0005733691479571205,
+      "concordant": true,
+      "cost_ms": 45.5470728285
+    },
+    "grebe:smart": {
+      "means_ms": [
+        281.593188442,
+        279.2876484085
+      ],
+      "medians_ms": [
+        109.294635,
+        108.5259335
+      ],
+      "null_ms": [
+        0.011812,
+        0.010766
+      ],
+      "mean_gap": 0.008221140327939302,
+      "median_gap": 0.007058116736115359,
+      "concordant": true,
+      "cost_ms": 280.44041842524996
+    },
+    "gammonnet:instant": {
+      "means_ms": [
+        0.37382841600000005,
+        0.371928587
+      ],
+      "medians_ms": [
+        0.380531,
+        0.3805905
+      ],
+      "null_ms": [
+        0.011141,
+        0.010775
+      ],
+      "mean_gap": 0.005095034957385643,
+      "median_gap": 0.00015634823086718773,
+      "concordant": true,
+      "cost_ms": 0.3728785015
+    },
+    "gammonnet:normal": {
+      "means_ms": [
+        199.800778552,
+        200.7652474245
+      ],
+      "medians_ms": [
+        225.253481,
+        226.493572
+      ],
+      "null_ms": [
+        0.0110665,
+        0.0113115
+      ],
+      "mean_gap": 0.004815530074717694,
+      "median_gap": 0.005490200729654817,
+      "concordant": true,
+      "cost_ms": 200.28301298825
+    },
+    "gammonnet:thorough": {
+      "means_ms": [
+        457.23689917900003,
+        456.4833890345
+      ],
+      "medians_ms": [
+        452.169867,
+        451.331141
+      ],
+      "null_ms": [
+        0.011351,
+        0.011306
+      ],
+      "mean_gap": 0.0016493234400502817,
+      "median_gap": 0.0018566133132637487,
+      "concordant": true,
+      "cost_ms": 456.86014410675
+    }
+  },
+  "calibration_table": {},
+  "errors": [],
+  "finished_utc": "2026-12-21T02:55:44.557716+00:00"
+}

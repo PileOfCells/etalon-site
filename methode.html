@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Méthode — Étalon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Étalon</a><nav><a href="index.html">Classement</a><a href="budgets.html">Par budget</a><a href="confrontations.html">Confrontations</a><a href="moteurs/index.html">Moteurs</a><a href="methode.html" aria-current="page">Méthode</a><a href="donnees.html">Données</a><a href="charte.html">Charte</a></nav></div></header>
+<main>
+<p class="banner" role="note">Version de relecture : ces résultats sont soumis aux auteurs des moteurs avant leur publication, prévue en janvier 2027. Merci de ne pas diffuser ce lien. — Review version: these results are under review by the engine authors before publication in January 2027. Please do not share this link.</p>
+<h1>Méthode</h1>
+<p class="lede">Le classement mesure la force en face-à-face, à coût de calcul connu, sans
+prendre aucun moteur comme juge.</p>
+<h2>Règles du jeu</h2>
+<p>Money game avec cube, règle Jacoby, sans beavers ni raccoons, sans abandon et sans limite de cube.
+Premier lancer sans double, comme en tournoi. Un arbitre indépendant valide chaque coup.</p>
+<h2>Ce qu'on mesure</h2>
+<p>Les points réellement marqués. Un « joueur » est un moteur avec un réglage fixe. Le score d'une
+confrontation est la moyenne des points gagnés par partie ; il s'affiche en points pour 100 parties.</p>
+<h2>Dés appariés</h2>
+<p>Chaque séquence de dés est jouée deux fois, sièges inversés. Tant que les deux parties restent
+identiques, la chance s'annule exactement entre elles. C'est le « duplicate » du bridge et du poker :
+il ne change pas ce qu'on mesure, seulement le bruit.</p>
+<h2>Ajustement de la chance</h2>
+<p>À chaque lancer, la chance vaut la valeur de la position après ce lancer, joué au mieux par un
+moteur de référence, moins la moyenne exacte de cette valeur sur les 36 lancers possibles. Elle est
+exprimée en points, valeur du cube comprise, du point de vue du joueur. Ce terme ne dépend jamais du
+coup réellement joué et sa moyenne est nulle : l'espérance du score ne change pas, seule la variance
+baisse. Le score brut et le score ajusté sont publiés côte à côte et doivent concorder.
+L'ajustement est aussi calculé avec un second moteur de référence, en contrôle. Un moteur ne sert
+jamais de référence dans une confrontation où il joue.</p>
+<p class="muted">Références employées : gammonNet instant en principal et GNUbg 0 pli en contrôle (32 confrontations) ; GNUbg 0 pli en principal et Open Sage 2.2 1 pli en contrôle (8 confrontations) ; gammonNet instant en principal et Open Sage 2.2 1 pli en contrôle (2 confrontations).</p>
+<h2>Arrêt séquentiel</h2>
+<p>Une confrontation s'arrête quand la demi-largeur de l'intervalle de confiance à 95 % du score
+ajusté atteint 1 point pour 100 parties (0,5 en phase C). La règle ne lit que
+la précision, jamais le score.</p>
+<h2>Plan des confrontations et modèle de force</h2>
+<p>Chaque joueur affronte d'abord l'ancre, GNUbg 2 plis (phase A). Les joueurs sont ensuite rangés,
+et chaque paire de voisins joue sa confrontation (phase B).</p>
+<p>Phase C : les premiers du classement sont départagés plus finement. Leurs confrontations
+contre l'ancre sont prolongées jusqu'à une demi-largeur de 0,5 point pour 100 parties, et chaque paire de
+voisins parmi eux joue sa confrontation à la même précision.</p>
+<p>Un modèle additif donne à chaque joueur une force telle que l'écart de force prédit le score ; il est
+ajusté sur toutes les confrontations, par moindres carrés pondérés, et son χ² dit si les écarts
+s'additionnent. Les intervalles viennent d'un bootstrap sur les paires de dés : dans chaque
+confrontation, on rééchantillonne ses paires, puis on réajuste le modèle. Les mêmes tirages donnent
+l'intervalle de l'écart entre deux joueurs, d'où les rangs partagés et la significativité des pas de
+la frontière.</p>
+<h2>Coût de calcul</h2>
+<p>Temps CPU moyen par décision, mesuré à part sur un jeu fixe de 2 000 décisions, un seul processus
+épinglé sur un cœur du Ryzen 9 9950X de référence, gouverneur en mode performance, machine au repos.
+Deux mesures successives doivent concorder à 5 % près ; le coût publié est leur moyenne. Il compte
+l'aller-retour de la requête au moteur, dont le coût, mesuré à part, est dans les données de
+chronométrage.</p>
+<h3>Temps sous charge, en complément</h3>
+<p>La même mesure a aussi été faite sur un cœur réservé, pendant que la campagne occupait les autres
+cœurs de la machine. Elle dit ce que coûte un moteur sur une machine occupée, mais elle dépend de ce que
+font les autres cœurs, qui partagent le cache et la mémoire : elle ne se reproduit ni d'une machine à
+l'autre, ni d'une heure à l'autre. Pour les joueurs les plus rapides, dont une mesure ne dure que
+quelques secondes, l'écart entre la plus basse et la plus haute atteint 53 % de
+la moyenne. Ces temps n'entrent donc ni dans le graphe, ni dans les classements : le tableau donne
+toutes les mesures acceptées, leur moyenne et leur étendue.</p>
+<div class="card"><table><thead><tr><th>Joueur</th><th class="n">Au repos (référence)</th><th class="n">Sous charge, moyenne</th><th class="n">Plus basse – plus haute</th><th class="n">Mesures</th><th class="n">Sous charge / au repos</th></tr></thead><tbody><tr><td class="key fam-gnubg"><span class="dot"></span>GNUbg 0 pli</td><td class="n">0,036 ms</td><td class="n">0,070 ms</td><td class="n">0,070 ms – 0,070 ms</td><td class="n">2</td><td class="n">1,94</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 1 pli</td><td class="n">0,062 ms</td><td class="n">0,130 ms</td><td class="n">0,121 ms – 0,153 ms</td><td class="n">4</td><td class="n">2,10</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 1 pli</td><td class="n">0,081 ms</td><td class="n">0,138 ms</td><td class="n">0,132 ms – 0,151 ms</td><td class="n">4</td><td class="n">1,71</td></tr><tr><td class="key fam-puretd"><span class="dot"></span>gammonNet instant</td><td class="n">0,373 ms</td><td class="n">0,831 ms</td><td class="n">0,679 ms – 1,12 ms</td><td class="n">4</td><td class="n">2,23</td></tr><tr><td class="key fam-gnubg"><span class="dot"></span>GNUbg 1 pli</td><td class="n">0,501 ms</td><td class="n">0,869 ms</td><td class="n">0,838 ms – 0,912 ms</td><td class="n">4</td><td class="n">1,74</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 2 plis</td><td class="n">1,36 ms</td><td class="n">1,96 ms</td><td class="n">1,94 ms – 1,99 ms</td><td class="n">2</td><td class="n">1,44</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 2 plis</td><td class="n">2,59 ms</td><td class="n">3,61 ms</td><td class="n">3,60 ms – 3,62 ms</td><td class="n">2</td><td class="n">1,39</td></tr><tr><td class="key fam-gnubg"><span class="dot"></span>GNUbg 2 plis</td><td class="n">8,96 ms</td><td class="n">14,5 ms</td><td class="n">14,4 ms – 14,6 ms</td><td class="n">2</td><td class="n">1,62</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 3 plis</td><td class="n">13,5 ms</td><td class="n">18,2 ms</td><td class="n">18,0 ms – 18,4 ms</td><td class="n">2</td><td class="n">1,35</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 3 plis</td><td class="n">43,0 ms</td><td class="n">57,1 ms</td><td class="n">56,6 ms – 57,7 ms</td><td class="n">2</td><td class="n">1,33</td></tr><tr><td class="key fam-puretd"><span class="dot"></span>Grebe Quick</td><td class="n">45,5 ms</td><td class="n">61,3 ms</td><td class="n">61,2 ms – 61,3 ms</td><td class="n">2</td><td class="n">1,34</td></tr><tr><td class="key fam-gnubg"><span class="dot"></span>GNUbg 3 plis</td><td class="n">100 ms</td><td class="n">164 ms</td><td class="n">152 ms – 174 ms</td><td class="n">4</td><td class="n">1,63</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 1T</td><td class="n">116 ms</td><td class="n">144 ms</td><td class="n">142 ms – 147 ms</td><td class="n">2</td><td class="n">1,24</td></tr><tr><td class="key fam-puretd"><span class="dot"></span>gammonNet normal</td><td class="n">200 ms</td><td class="n">263 ms</td><td class="n">262 ms – 264 ms</td><td class="n">2</td><td class="n">1,31</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 4 plis</td><td class="n">222 ms</td><td class="n">296 ms</td><td class="n">293 ms – 298 ms</td><td class="n">2</td><td class="n">1,33</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 1T</td><td class="n">251 ms</td><td class="n">317 ms</td><td class="n">311 ms – 324 ms</td><td class="n">2</td><td class="n">1,26</td></tr><tr><td class="key fam-puretd"><span class="dot"></span>Grebe Smart</td><td class="n">280 ms</td><td class="n">370 ms</td><td class="n">366 ms – 375 ms</td><td class="n">2</td><td class="n">1,32</td></tr><tr><td class="key fam-puretd"><span class="dot"></span>gammonNet thorough</td><td class="n">457 ms</td><td class="n">592 ms</td><td class="n">583 ms – 601 ms</td><td class="n">2</td><td class="n">1,30</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 4 plis</td><td class="n">775 ms</td><td class="n">1,02 s</td><td class="n">1,01 s – 1,03 s</td><td class="n">2</td><td class="n">1,32</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 2T</td><td class="n">868 ms</td><td class="n">1,12 s</td><td class="n">1,12 s – 1,12 s</td><td class="n">2</td><td class="n">1,29</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 2T</td><td class="n">2,05 s</td><td class="n">2,60 s</td><td class="n">2,55 s – 2,64 s</td><td class="n">2</td><td class="n">1,27</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 3T</td><td class="n">3,49 s</td><td class="n">4,60 s</td><td class="n">4,60 s – 4,60 s</td><td class="n">2</td><td class="n">1,32</td></tr><tr><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 3T</td><td class="n">6,59 s</td><td class="n">8,66 s</td><td class="n">8,55 s – 8,77 s</td><td class="n">2</td><td class="n">1,31</td></tr></tbody></table></div>
+<h2>Frontière de Pareto et budgets</h2>
+<p>Un joueur est sur la frontière si aucun joueur aussi rapide ou plus rapide n'est plus fort.
+Les classements par budget (1 ms, 10 ms, 100 ms, 1 s par décision) rangent les joueurs qui tiennent
+dans chaque budget.</p>
+<h2>Où les parties ont été jouées</h2>
+<p>Sur le Ryzen 9 9950X de référence et sur un nœud du cluster MeSU de Sorbonne Université. Avant tout
+calcul sur le cluster, des lots déjà joués sur le 9950X y ont été rejoués : les parties sont identiques
+coup pour coup, ajustement de la chance compris. Les temps de calcul ne sont mesurés que sur le 9950X.</p>
+<h2>Contrôles</h2>
+<ul><li>Chaque moteur est réglé sur les mêmes règles que l'arbitre, et vérifié par un test.</li>
+<li>Les moteurs sont déterministes : chaque lot est rejoué et doit redonner les mêmes coups.</li>
+<li>La campagne reproduit un résultat publié : Grebe Smart contre GNUbg 2 plis.</li>
+<li>Les confrontations entre voisins testent le modèle additif.</li>
+<li>Chaque lancement reçoit un identifiant, et aucun résultat n'est réécrit.</li></ul>
+
+</main>
+<footer><div class="in">Étalon, classement indépendant des moteurs de backgammon. Code sous licence MIT ; données sous licence CC BY 4.0.
+Construit à partir de : campagne <code>20261216T005246Z-84e7a1</code> · analyse <code>52752a080c6a</code> · chronométrage <code>1372ba0e1120</code> · sous charge 1 <code>719c40e8a17c</code> · sous charge 2 <code>204911f02234</code>.</div></footer>
+</body>
+</html>

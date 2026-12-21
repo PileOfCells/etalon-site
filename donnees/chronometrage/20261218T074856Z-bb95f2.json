@@ -1,0 +1,401 @@
+{
+  "plan_id": "20261218T074856Z-bb95f2",
+  "mode": "sous charge",
+  "label": "diagnostic : 5 joueurs non concordants sous charge, remesurés sous la charge de la phase B et de C3",
+  "campaign": "20261216T005246Z-84e7a1",
+  "cpu": 0,
+  "reserve": [
+    0,
+    16
+  ],
+  "driver_cpu": 1,
+  "players": [
+    "gnubg:3ply",
+    "gnubg:1ply",
+    "gammonnet:instant",
+    "opensage:1ply",
+    "opensage3:1ply"
+  ],
+  "rounds": 2,
+  "gap": 0.05,
+  "max_sibling": 0.02,
+  "table": {
+    "gnubg:3ply": {
+      "timing_ids": [
+        "20261218T074856Z-888a28",
+        "20261218T075527Z-952d50"
+      ],
+      "means_ms": [
+        164.50341397600002,
+        163.76654357049998
+      ],
+      "medians_ms": [
+        39.8818255,
+        39.768828
+      ],
+      "null_ms": [
+        0.005385,
+        0.0053195
+      ],
+      "conditions": [
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 355.33084479300305,
+          "sibling_busy": 0.009129193635001837,
+          "cpu_busy": 0.9831861652608119,
+          "others_busy": 0.9999815616147756,
+          "mhz_mean": 4442.319454022988,
+          "mhz_min": 4336.4,
+          "mhz_max": 4712.429,
+          "loadavg_start": [
+            56.0927734375,
+            49.7431640625,
+            51.5693359375
+          ],
+          "loadavg_end": [
+            56.3125,
+            54.6640625,
+            53.29052734375
+          ],
+          "accepted": true
+        },
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 354.8287164750218,
+          "sibling_busy": 0.004267586128931973,
+          "cpu_busy": 0.9797988359608973,
+          "others_busy": 0.999985422641359,
+          "mhz_mean": 4429.470350574713,
+          "mhz_min": 624.194,
+          "mhz_max": 4822.465,
+          "loadavg_start": [
+            56.509765625,
+            54.8935546875,
+            53.4189453125
+          ],
+          "loadavg_end": [
+            56.4248046875,
+            55.91796875,
+            54.35693359375
+          ],
+          "accepted": true
+        }
+      ],
+      "mean_gap": 0.004489417252845401,
+      "median_gap": 0.0028373276309653565,
+      "concordant": true,
+      "cost_ms": 164.13497877325
+    },
+    "gnubg:1ply": {
+      "timing_ids": [
+        "20261218T075452Z-12a3e2",
+        "20261218T080121Z-becdff"
+      ],
+      "means_ms": [
+        0.8694234980000001,
+        0.8555348965
+      ],
+      "medians_ms": [
+        0.35638,
+        0.357853
+      ],
+      "null_ms": [
+        0.0054805,
+        0.0053645
+      ],
+      "conditions": [
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 6.1157776880136225,
+          "sibling_busy": 0.0066555740432612314,
+          "cpu_busy": 0.23423423423423423,
+          "others_busy": 1.0,
+          "mhz_mean": 4556.667,
+          "mhz_min": 4546.961,
+          "mhz_max": 4573.782,
+          "loadavg_start": [
+            56.3125,
+            54.6640625,
+            53.29052734375
+          ],
+          "loadavg_end": [
+            56.20703125,
+            54.669921875,
+            53.2998046875
+          ],
+          "accepted": true
+        },
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 6.089975656999741,
+          "sibling_busy": 0.0016501650165016502,
+          "cpu_busy": 0.23104693140794225,
+          "others_busy": 1.0,
+          "mhz_mean": 3242.558333333333,
+          "mhz_min": 624.194,
+          "mhz_max": 4561.26,
+          "loadavg_start": [
+            56.4248046875,
+            55.91796875,
+            54.35693359375
+          ],
+          "loadavg_end": [
+            56.47119140625,
+            55.93603515625,
+            54.37158203125
+          ],
+          "accepted": true
+        }
+      ],
+      "mean_gap": 0.01610311476993718,
+      "median_gap": 0.004124704403184962,
+      "concordant": true,
+      "cost_ms": 0.8624791972500001
+    },
+    "gammonnet:instant": {
+      "timing_ids": [
+        "20261218T075458Z-0547af",
+        "20261218T080127Z-c62dd7"
+      ],
+      "means_ms": [
+        0.718259072,
+        0.8079571245
+      ],
+      "medians_ms": [
+        0.59331,
+        0.702976
+      ],
+      "null_ms": [
+        0.0168565,
+        0.015659
+      ],
+      "conditions": [
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 20.34854126800201,
+          "sibling_busy": 0.005946481665014866,
+          "cpu_busy": 0.041922290388548056,
+          "others_busy": 0.9999661045674095,
+          "mhz_mean": 2195.935,
+          "mhz_min": 624.194,
+          "mhz_max": 4632.818,
+          "loadavg_start": [
+            56.20703125,
+            54.669921875,
+            53.2998046875
+          ],
+          "loadavg_end": [
+            56.5078125,
+            54.83837890625,
+            53.38525390625
+          ],
+          "accepted": true
+        },
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 20.26646995698684,
+          "sibling_busy": 0.012376237623762377,
+          "cpu_busy": 0.05833763551884357,
+          "others_busy": 1.0,
+          "mhz_mean": 2905.5311,
+          "mhz_min": 624.194,
+          "mhz_max": 4535.619,
+          "loadavg_start": [
+            56.47119140625,
+            55.93603515625,
+            54.37158203125
+          ],
+          "loadavg_end": [
+            56.5595703125,
+            55.990234375,
+            54.4228515625
+          ],
+          "accepted": true
+        }
+      ],
+      "mean_gap": 0.1175430488887489,
+      "median_gap": 0.16920031536250493,
+      "concordant": false,
+      "cost_ms": 0.76310809825
+    },
+    "opensage:1ply": {
+      "timing_ids": [
+        "20261218T075518Z-6dd5ed",
+        "20261218T080148Z-0195e5"
+      ],
+      "means_ms": [
+        0.1368577585,
+        0.131821367
+      ],
+      "medians_ms": [
+        0.0748255,
+        0.070387
+      ],
+      "null_ms": [
+        0.005481,
+        0.00552
+      ],
+      "conditions": [
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 4.077555087016663,
+          "sibling_busy": 0.004901960784313725,
+          "cpu_busy": 0.04415584415584416,
+          "others_busy": 0.999915404788089,
+          "mhz_mean": 2557.076,
+          "mhz_min": 624.194,
+          "mhz_max": 4489.958,
+          "loadavg_start": [
+            56.5078125,
+            54.83837890625,
+            53.38525390625
+          ],
+          "loadavg_end": [
+            56.466796875,
+            54.85791015625,
+            53.3994140625
+          ],
+          "accepted": true
+        },
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 4.080054696009029,
+          "sibling_busy": 0.0049261083743842365,
+          "cpu_busy": 0.046511627906976744,
+          "others_busy": 1.0,
+          "mhz_mean": 4268.293,
+          "mhz_min": 4048.109,
+          "mhz_max": 4488.477,
+          "loadavg_start": [
+            56.5595703125,
+            55.990234375,
+            54.4228515625
+          ],
+          "loadavg_end": [
+            56.67529296875,
+            56.02392578125,
+            54.4423828125
+          ],
+          "accepted": true
+        }
+      ],
+      "mean_gap": 0.03749000962116065,
+      "median_gap": 0.06113110097271237,
+      "concordant": false,
+      "cost_ms": 0.13433956275
+    },
+    "opensage3:1ply": {
+      "timing_ids": [
+        "20261218T075523Z-bb0344",
+        "20261218T080152Z-5b8a29"
+      ],
+      "means_ms": [
+        0.124289172,
+        0.1214964075
+      ],
+      "medians_ms": [
+        0.0699215,
+        0.0676575
+      ],
+      "null_ms": [
+        0.00549,
+        0.0053255
+      ],
+      "conditions": [
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 4.074516926018987,
+          "sibling_busy": 0.0,
+          "cpu_busy": 0.041343669250646,
+          "others_busy": 0.999830852503383,
+          "mhz_mean": 2586.5199999999995,
+          "mhz_min": 624.194,
+          "mhz_max": 4548.846,
+          "loadavg_start": [
+            56.466796875,
+            54.85791015625,
+            53.3994140625
+          ],
+          "loadavg_end": [
+            56.509765625,
+            54.8935546875,
+            53.4189453125
+          ],
+          "accepted": true
+        },
+        {
+          "cpu": 0,
+          "sibling": [
+            16
+          ],
+          "driver_cpu": 1,
+          "elapsed_s": 4.068063215992879,
+          "sibling_busy": 0.0,
+          "cpu_busy": 0.03636363636363636,
+          "others_busy": 1.0,
+          "mhz_mean": 2542.8135,
+          "mhz_min": 624.194,
+          "mhz_max": 4461.433,
+          "loadavg_start": [
+            56.67529296875,
+            56.02392578125,
+            54.4423828125
+          ],
+          "loadavg_end": [
+            56.62109375,
+            56.0234375,
+            54.451171875
+          ],
+          "accepted": true
+        }
+      ],
+      "mean_gap": 0.022725210369797164,
+      "median_gap": 0.03291199965110957,
+      "concordant": true,
+      "cost_ms": 0.12289278975000001
+    }
+  },
+  "rejected": [],
+  "interrupted": [],
+  "finished_utc": "2026-12-18T08:01:56.381917+00:00",
+  "git": {
+    "commit": "433c11bcfdeabc8b0ec1a22fa055b2c5abeb0a84",
+    "dirty": true
+  }
+}
