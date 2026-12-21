@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Data — Étalon</title>
+<meta name="description" content="The independent backgammon engine benchmark">
+<link rel="alternate" hreflang="en" href="data.html">
+<link rel="alternate" hreflang="fr" href="fr/data.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Étalon</a><nav><a href="rankings.html">Rankings</a><a href="budgets.html">By budget</a><a href="engines/index.html">Engines</a><a href="method.html">Method</a><a href="data.html" aria-current="page">Data</a><a href="charter.html">Charter</a></nav><a class="lang" href="fr/data.html" hreflang="fr" lang="fr">Français</a></div></header>
+<main>
+<p class="banner" role="note">Version de relecture : ces résultats sont soumis aux auteurs des moteurs avant leur publication, prévue en janvier 2027. Merci de ne pas diffuser ce lien. — Review version: these results are under review by the engine authors before publication in January 2027. Please do not share this link.</p>
+<h1>Data</h1>
+<p class="lede">Everything shown here can be rebuilt identically from the files below and Étalon's code. That code, under the MIT licence, will be made public with the preprint of the article describing the method (<a href="charter.html">charter</a>).</p>
+<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between players).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting.</li><li><a href="data/timing/20261220T084437Z-cc7bfa.json">20261220T084437Z-cc7bfa.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, complementary.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, complementary.</li></ul>
+<p>Game records and luck passes will be published with the v1.</p>
+<h2>Licence</h2>
+<p>Étalon's data (files above, game records, luck passes and timings) are published under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> licence: you may reuse them freely, provided you credit Étalon. The code is under the MIT licence. Engines keep their own licences and are not redistributed.</p>
+<h2>Rebuilding the site</h2>
+<pre><code>python -m analysis.campaign &lt;campaign&gt; --timing &lt;timing at rest&gt; --json analysis.json
+python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
+    [--timing-load &lt;timing under load&gt; ...] --out site/_site</code></pre>
+
+</main>
+<footer><div class="in">Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0. Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>52752a080c6a</code> · timing <code>1372ba0e1120</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</div></footer>
+</body>
+</html>

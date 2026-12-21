@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>gammonNet — Étalon</title>
+<meta name="description" content="The independent backgammon engine benchmark">
+<link rel="alternate" hreflang="en" href="../engines/gammonnet.html">
+<link rel="alternate" hreflang="fr" href="../fr/engines/gammonnet.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../index.html">Étalon</a><nav><a href="../rankings.html">Rankings</a><a href="../budgets.html">By budget</a><a href="../engines/index.html">Engines</a><a href="../method.html">Method</a><a href="../data.html">Data</a><a href="../charter.html">Charter</a></nav><a class="lang" href="../fr/engines/gammonnet.html" hreflang="fr" lang="fr">Français</a></div></header>
+<main>
+<p class="banner" role="note">Version de relecture : ces résultats sont soumis aux auteurs des moteurs avant leur publication, prévue en janvier 2027. Merci de ne pas diffuser ce lien. — Review version: these results are under review by the engine authors before publication in January 2027. Please do not share this link.</p>
+<h1>gammonNet</h1>
+<p class="lede">Version v1.9.0 · licence MIT · <a href="https://github.com/kevung/gammonNet">source</a></p>
+<h2>How to use it</h2>
+<p>JavaScript and WebAssembly engine for browsers and Node.</p>
+<h2>Results</h2>
+<div class="card"><table><thead><tr><th>Setting</th><th class="n">Points / 100 games</th><th class="n">95% CI</th><th class="n">Time / decision</th><th>Frontier</th></tr></thead><tbody><tr><td class="key fam-puretd"><span class="dot"></span><a href="../engines/gammonnet.html">gammonNet thorough</a></td><td class="n">−1.20</td><td class="n">[−1.84, −0.53]</td><td class="n">457 ms</td><td></td></tr><tr><td class="key fam-puretd"><span class="dot"></span><a href="../engines/gammonnet.html">gammonNet normal</a></td><td class="n">−2.97</td><td class="n">[−3.60, −2.39]</td><td class="n">200 ms</td><td></td></tr><tr><td class="key fam-puretd"><span class="dot"></span><a href="../engines/gammonnet.html">gammonNet instant</a></td><td class="n">−4.63</td><td class="n">[−5.26, −3.96]</td><td class="n">0.373 ms</td><td></td></tr></tbody></table></div>
+<h2>Settings</h2><ul><li><strong>instant</strong>: 0-ply: static evaluation of the network.</li><li><strong>normal</strong>: 2-ply, triple filter, pruning k = 12.</li><li><strong>thorough</strong>: 2-ply without pruning.</li></ul>
+<h2>How Étalon drives it</h2>
+<p>Official release archive (WebAssembly under Node), position sent as a GNUbg Position ID.</p>
+<h2>Matches</h2>
+<div class="card"><table><thead><tr><th class="n">Phase</th><th>Player A</th><th>Player B</th><th class="n">Pairs</th><th class="n">Adjusted (pts/100)</th><th class="n">Raw (pts/100)</th><th>Raw = adj.</th><th>Two refs</th><th>Status</th></tr></thead><tbody><tr><td class="n">A</td><td class="key fam-puretd"><span class="dot"></span>gammonNet instant</td><td class="key fam-gnubg"><span class="dot"></span>GNUbg 2-ply</td><td class="n">4,400</td><td class="n">−4.46 ± 0.99</td><td class="n">−3.8 ± 6.7</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">A</td><td class="key fam-puretd"><span class="dot"></span>gammonNet normal</td><td class="key fam-gnubg"><span class="dot"></span>GNUbg 2-ply</td><td class="n">3,950</td><td class="n">−2.94 ± 0.96</td><td class="n">−0.9 ± 7.5</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">A</td><td class="key fam-puretd"><span class="dot"></span>gammonNet thorough</td><td class="key fam-gnubg"><span class="dot"></span>GNUbg 2-ply</td><td class="n">4,300</td><td class="n">−1.50 ± 0.96</td><td class="n">−2.9 ± 7.0</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">B</td><td class="key fam-puretd"><span class="dot"></span>gammonNet instant</td><td class="key fam-opensage"><span class="dot"></span>Open Sage 2.2 2-ply</td><td class="n">5,400</td><td class="n">−0.75 ± 0.96</td><td class="n">−2.9 ± 7.0</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">B</td><td class="key fam-puretd"><span class="dot"></span>gammonNet normal</td><td class="key fam-gnubg"><span class="dot"></span>GNUbg 1-ply</td><td class="n">3,850</td><td class="n">+1.67 ± 0.99</td><td class="n">−4.2 ± 7.0</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">B</td><td class="key fam-puretd"><span class="dot"></span>gammonNet thorough</td><td class="key fam-puretd"><span class="dot"></span>gammonNet normal</td><td class="n">1,350</td><td class="n">+1.73 ± 0.97</td><td class="n">+0.0 ± 7.3</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">B</td><td class="key fam-gnubg"><span class="dot"></span>GNUbg 1-ply</td><td class="key fam-puretd"><span class="dot"></span>gammonNet instant</td><td class="n">4,200</td><td class="n">−0.65 ± 0.96</td><td class="n">−1.2 ± 6.9</td><td>ok</td><td>ok</td><td class="key">finished</td></tr><tr><td class="n">B</td><td class="key fam-opensage"><span class="dot"></span>Open Sage 3.0 2-ply</td><td class="key fam-puretd"><span class="dot"></span>gammonNet thorough</td><td class="n">4,300</td><td class="n">−0.32 ± 0.95</td><td class="n">−0.4 ± 6.7</td><td>ok</td><td>ok</td><td class="key">finished</td></tr></tbody></table></div>
+
+</main>
+<footer><div class="in">Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0. Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>52752a080c6a</code> · timing <code>1372ba0e1120</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</div></footer>
+</body>
+</html>

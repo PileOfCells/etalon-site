@@ -1,4 +1,4 @@
-joueur,force_points_par_partie,ic95_bas,ic95_haut,ms_par_decision,sous_charge_ms_moyenne,sous_charge_ms_min,sous_charge_ms_max,sous_charge_mesures,frontiere
+player,strength_points_per_game,ci95_low,ci95_high,ms_per_decision,load_ms_mean,load_ms_min,load_ms_max,load_measures,frontier
 opensage3:3T,0.025808,0.022515,0.029111,6585.1,8657.21,8545.53,8768.89,2,1
 opensage:3T,0.025634,0.022313,0.029047,3492.68,4600.68,4598.17,4603.18,2,1
 opensage3:2T,0.025124,0.021766,0.028420,2051.33,2595.95,2549.45,2642.45,2,1
