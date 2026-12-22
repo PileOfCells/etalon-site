@@ -16,16 +16,29 @@
 <p class="banner" role="note">Unlisted preview. These results are being reviewed by the authors of the engines tested, before their publication, planned on 11 January 2027. The address of this page has been given only to them: please do not share it.</p>
 <h1>Data</h1>
 <p class="lede">Everything shown here can be rebuilt identically from the files below and Étalon's code. That code, under the MIT licence, will be made public with the preprint of the article describing the method (<a href="charter.html">charter</a>).</p>
-<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between players).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting. The times under load date from the campaign; load_rest_ms is the time at rest measured in the same days, with the same adapter, to compare them with.</li><li><a href="data/timing/20261221T165449Z-6b5058.json">20261221T165449Z-6b5058.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, complementary.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, complementary.</li></ul>
+<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between players).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting. The times under load date from the campaign; load_rest_ms is the time at rest measured in the same days, with the same adapter, to compare them with. older = 1 marks a version replaced by a newer one; frontier counts all versions.</li><li><a href="data/timing/20261221T165449Z-6b5058.json">20261221T165449Z-6b5058.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, complementary.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, complementary.</li></ul>
 <p>Game records and luck passes will be published with the v1.</p>
 <h2>Licence</h2>
 <p>Étalon's data (files above, game records, luck passes and timings) are published under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> licence: you may reuse them freely, provided you credit Étalon. The code is under the MIT licence. Engines keep their own licences and are not redistributed.</p>
+<h2 id="cite">Cite Étalon</h2>
+<p>Nicolas Harmand, <em>Étalon: an independent benchmark of backgammon engines</em>, results version 1.0, 2027. https://pileofcells.github.io/etalon-site/</p>
+<pre><code>@misc{etalon2027,
+  author = {Harmand, Nicolas},
+  title  = {Étalon: an independent benchmark of backgammon engines},
+  year   = {2027},
+  note   = {Results version 1.0},
+  url    = {https://pileofcells.github.io/etalon-site/}
+}</code></pre>
 <h2>Rebuilding the site</h2>
 <pre><code>python -m analysis.campaign &lt;campaign&gt; --timing &lt;timing at rest&gt; --json analysis.json
 python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
     [--timing-load &lt;timing under load&gt; ...] --out site/_site</code></pre>
 
 </main>
-<footer><div class="in">Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0. Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>31251194eff4</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</div></footer>
+<footer><div class="in">
+<p class="links"><a href="changes.html">Versions and corrections</a><a href="glossary.html">Glossary</a><a href="data.html#cite">Cite Étalon</a><a href="engines/index.html#propose">Propose an engine</a><a href="legal.html">Legal notice</a></p>
+<p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0.</p>
+<p>Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>a64252f70efa</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p>
+</div></footer>
 </body>
 </html>

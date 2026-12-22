@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Glossary — Étalon</title>
+<meta name="description" content="The independent backgammon engine benchmark">
+<link rel="alternate" hreflang="en" href="glossary.html">
+<link rel="alternate" hreflang="fr" href="fr/glossary.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Étalon</a><nav><a href="rankings.html">Rankings</a><a href="budgets.html">By budget</a><a href="engines/index.html">Engines</a><a href="method.html">Method</a><a href="data.html">Data</a><a href="charter.html">Charter</a></nav><a class="lang" href="fr/glossary.html" hreflang="fr" lang="fr">Français</a></div></header>
+<main>
+<p class="banner" role="note">Unlisted preview. These results are being reviewed by the authors of the engines tested, before their publication, planned on 11 January 2027. The address of this page has been given only to them: please do not share it.</p>
+<h1>Glossary</h1>
+<dl class="terms"><dt>Money game</dt><dd>A single game played for points, not a match. Each game stands on its own: its result is the value of the cube, doubled for a gammon and tripled for a backgammon.</dd><dt>Cube</dt><dd>The doubling cube. A player can offer to double the stakes; the opponent takes and plays on, or passes and loses the current stakes.</dd><dt>Jacoby rule</dt><dd>Usual money game rule: gammons and backgammons only count if the cube has been turned.</dd><dt>Beaver</dt><dd>Immediate redouble by the player who has just taken, who keeps the cube. Not allowed in Étalon.</dd><dt>Setting</dt><dd>An engine with one fixed level of thinking, such as GNUbg 2-ply. Étalon ranks settings, not programs.</dd><dt>Ply</dt><dd>Depth of the search, in turns. The network&#x27;s direct answer, without search, is called 0-ply by GNUbg and 1-ply by Open Sage: Open Sage 3-ply therefore compares with GNUbg 2-ply.</dd><dt>Rollout</dt><dd>Playing a position many times with random dice, and averaging the results. A truncated rollout stops after a few turns and lets the network judge the rest. Open Sage&#x27;s 1T, 2T and 3T settings are truncated rollouts, from the shortest to the longest.</dd><dt>Anchor</dt><dd>The setting used as the zero of the scale: GNUbg 2-ply. The choice of the zero does not change the differences.</dd><dt>Points per 100 games</dt><dd>Points won minus points lost, on average over 100 games against the anchor. It is not a percentage of games won.</dd><dt>Paired dice</dt><dd>Each dice sequence is played twice, the engines swapping sides. Neither can be luckier than the other over the two games as a whole, as long as they make the same moves.</dd><dt>Luck-adjusted score</dt><dd>The score once the good and bad rolls of each side have been removed. It has the same mean as the raw score, with much less noise.</dd><dt>95% confidence interval</dt><dd>The margin of a measurement. If the whole measurement were repeated many times, about 95 intervals out of 100 would contain the true value.</dd><dt>Shared rank</dt><dd>A rank such as 1–5: the measurement cannot separate these settings, and the true place is somewhere between the two numbers.</dd><dt>Thinking time</dt><dd>Mean computing time per decision, on a single core of the reference processor.</dd><dt>Pareto frontier</dt><dd>The line of best choices: for each setting on it, no other is both as fast and stronger.</dd></dl>
+
+</main>
+<footer><div class="in">
+<p class="links"><a href="changes.html">Versions and corrections</a><a href="glossary.html">Glossary</a><a href="data.html#cite">Cite Étalon</a><a href="engines/index.html#propose">Propose an engine</a><a href="legal.html">Legal notice</a></p>
+<p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0.</p>
+<p>Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>a64252f70efa</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p>
+</div></footer>
+</body>
+</html>

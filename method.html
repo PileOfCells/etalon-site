@@ -43,6 +43,8 @@
 <p>A player is on the frontier if no player as fast or faster is stronger. Rankings by budget (1 ms, 10 ms, 100 ms, 1 s per decision) rank the players whose time does not exceed each budget.</p>
 <h2>Where the games were played</h2>
 <p>On the reference Ryzen 9 9950X and on a node of the MeSU cluster of Sorbonne Université. Before any computation on the cluster, batches already played on the 9950X were replayed there: games are identical move for move, luck adjustment included. Computing times are measured on the 9950X only.</p>
+<h3>Machines used</h3>
+<div class="card"><table><thead><tr><th>Processor</th><th class="n">Batches of games</th><th>Frequency governor</th><th>Linux kernel</th><th>Python</th></tr></thead><tbody><tr><td>AMD EPYC 9354 32-Core Processor</td><td class="n">204</td><td>performance</td><td>5.14.0-741.36.1.el9_9.0.1.x86_64, 5.14.0-741.37.1.el9_9.0.1.x86_64</td><td>3.14.11</td></tr><tr><td>AMD Ryzen 9 9950X 16-Core Processor</td><td class="n">201</td><td>performance</td><td>7.3.8-300.fc45.x86_64</td><td>3.14.11</td></tr></tbody></table></div>
 <h2>Checks</h2>
 <ul><li>Each engine is set to the same rules as the referee, and this is checked by a test.</li>
 <li>Engines are deterministic: every batch is replayed and must give the same moves.</li>
@@ -51,6 +53,10 @@
 <li>Every run receives an identifier, and no result is ever rewritten.</li></ul>
 
 </main>
-<footer><div class="in">Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0. Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>31251194eff4</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</div></footer>
+<footer><div class="in">
+<p class="links"><a href="changes.html">Versions and corrections</a><a href="glossary.html">Glossary</a><a href="data.html#cite">Cite Étalon</a><a href="engines/index.html#propose">Propose an engine</a><a href="legal.html">Legal notice</a></p>
+<p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0.</p>
+<p>Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>a64252f70efa</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p>
+</div></footer>
 </body>
 </html>

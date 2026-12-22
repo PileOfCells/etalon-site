@@ -43,6 +43,8 @@
 <p>Un joueur est sur la frontière si aucun joueur aussi rapide ou plus rapide n'est plus fort. Les classements par budget (1 ms, 10 ms, 100 ms, 1 s par décision) rangent les joueurs dont le temps ne dépasse pas chaque budget.</p>
 <h2>Où les parties ont été jouées</h2>
 <p>Sur le Ryzen 9 9950X de référence et sur un nœud du cluster MeSU de Sorbonne Université. Avant tout calcul sur le cluster, des lots déjà joués sur le 9950X y ont été rejoués : les parties sont identiques coup pour coup, ajustement de la chance compris. Les temps de calcul ne sont mesurés que sur le 9950X.</p>
+<h3>Machines employées</h3>
+<div class="card"><table><thead><tr><th>Processeur</th><th class="n">Lots de parties</th><th>Gouverneur de fréquence</th><th>Noyau Linux</th><th>Python</th></tr></thead><tbody><tr><td>AMD EPYC 9354 32-Core Processor</td><td class="n">204</td><td>performance</td><td>5.14.0-741.36.1.el9_9.0.1.x86_64, 5.14.0-741.37.1.el9_9.0.1.x86_64</td><td>3.14.11</td></tr><tr><td>AMD Ryzen 9 9950X 16-Core Processor</td><td class="n">201</td><td>performance</td><td>7.3.8-300.fc45.x86_64</td><td>3.14.11</td></tr></tbody></table></div>
 <h2>Contrôles</h2>
 <ul><li>Chaque moteur est réglé sur les mêmes règles que l'arbitre, et vérifié par un test.</li>
 <li>Les moteurs sont déterministes : chaque lot est rejoué et doit redonner les mêmes coups.</li>
@@ -51,6 +53,10 @@
 <li>Chaque lancement reçoit un identifiant, et aucun résultat n'est réécrit.</li></ul>
 
 </main>
-<footer><div class="in">Étalon, banc d'essai indépendant des moteurs de backgammon. Code sous licence MIT ; données sous licence CC BY 4.0. Construit à partir de : campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>31251194eff4</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</div></footer>
+<footer><div class="in">
+<p class="links"><a href="../fr/changes.html">Versions et corrections</a><a href="../fr/glossary.html">Glossaire</a><a href="../fr/data.html#cite">Citer Étalon</a><a href="../fr/engines/index.html#propose">Proposer un moteur</a><a href="../fr/legal.html">Mentions légales</a></p>
+<p><a href="../fr/changes.html">Résultats version 1.0, en préparation pour le 11 janvier 2027</a>. Étalon, banc d'essai indépendant des moteurs de backgammon. Code sous licence MIT ; données sous licence CC BY 4.0.</p>
+<p>Construit à partir de : campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>a64252f70efa</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p>
+</div></footer>
 </body>
 </html>
