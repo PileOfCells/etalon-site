@@ -17,8 +17,8 @@ body { margin: 0; background: var(--page); color: var(--text-primary);
   font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
 header.site { background: var(--surface-1); border-bottom: 1px solid var(--grid); }
 header.site .in, main, footer .in { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-header.site .in { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-top: 14px; padding-bottom: 12px; }
-header.site a.brand { font-weight: 700; font-size: 20px; color: var(--text-primary); text-decoration: none; }
+header.site .in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding-top: 14px; padding-bottom: 12px; }
+header.site a.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; color: var(--text-primary); text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 16px; flex: 1; }
 nav a { color: var(--text-secondary); text-decoration: none; }
 nav a[aria-current="page"] { color: var(--text-primary); font-weight: 600; }
