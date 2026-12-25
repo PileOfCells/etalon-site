@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Étalon</title><link>https://pileofcells.github.io/etalon-site/fr/</link><description>Le banc d&#x27;essai indépendant des moteurs de backgammon</description><language>fr</language>
+<atom:link href="https://pileofcells.github.io/etalon-site/fr/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Open Sage 3.3 entre au classement</title><link>https://pileofcells.github.io/etalon-site/fr/news.html#2026-12-25-open-sage-3-3-enters-the-ranking</link><guid isPermaLink="true">https://pileofcells.github.io/etalon-site/fr/news.html#2026-12-25-open-sage-3-3-enters-the-ranking</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate><description>Même jeu que la version 3.0 jusqu&#x27;au 4 plis, 1,5 à 1,8 fois plus vite.</description></item>
+<item><title>Quatre confrontations prolongées</title><link>https://pileofcells.github.io/etalon-site/fr/news.html#2026-12-22-four-matches-played-further</link><guid isPermaLink="true">https://pileofcells.github.io/etalon-site/fr/news.html#2026-12-22-four-matches-played-further</guid><pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate><description>31 200 parties de plus pour les réglages juste derrière la tête.</description></item>
+<item><title>Premier classement complet</title><link>https://pileofcells.github.io/etalon-site/fr/news.html#2026-12-21-first-complete-ranking</link><guid isPermaLink="true">https://pileofcells.github.io/etalon-site/fr/news.html#2026-12-21-first-complete-ranking</guid><pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate><description>23 réglages, 42 confrontations, 253 704 parties.</description></item>
+</channel></rss>

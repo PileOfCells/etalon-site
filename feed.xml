@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Étalon</title><link>https://pileofcells.github.io/etalon-site/</link><description>The independent backgammon engine benchmark</description><language>en</language>
+<atom:link href="https://pileofcells.github.io/etalon-site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Open Sage 3.3 enters the ranking</title><link>https://pileofcells.github.io/etalon-site/news.html#2026-12-25-open-sage-3-3-enters-the-ranking</link><guid isPermaLink="true">https://pileofcells.github.io/etalon-site/news.html#2026-12-25-open-sage-3-3-enters-the-ranking</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate><description>Same play as version 3.0 up to 4-ply, 1.5 to 1.8 times faster.</description></item>
+<item><title>Four matches played further</title><link>https://pileofcells.github.io/etalon-site/news.html#2026-12-22-four-matches-played-further</link><guid isPermaLink="true">https://pileofcells.github.io/etalon-site/news.html#2026-12-22-four-matches-played-further</guid><pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate><description>31,200 more games for the settings just behind the leaders.</description></item>
+<item><title>First complete ranking</title><link>https://pileofcells.github.io/etalon-site/news.html#2026-12-21-first-complete-ranking</link><guid isPermaLink="true">https://pileofcells.github.io/etalon-site/news.html#2026-12-21-first-complete-ranking</guid><pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate><description>23 settings, 42 matches, 253,704 games.</description></item>
+</channel></rss>

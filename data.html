@@ -17,18 +17,25 @@
 <meta property="og:image" content="https://pileofcells.github.io/etalon-site/images/carte-en.png">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Étalon" href="feed.xml">
 <link rel="icon" href="images/icone.svg" type="image/svg+xml">
 <link rel="icon" href="images/icone-180.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("etalon-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="site"><div class="in"><a class="brand" href="index.html"><img src="images/icone.svg" alt="" width="24" height="24">Étalon</a><nav><a href="rankings.html">Rankings</a><a href="budgets.html">By budget</a><a href="engines/index.html">Engines</a><a href="method.html">Method</a><a href="data.html" aria-current="page">Data</a><a href="charter.html">Charter</a></nav><a class="lang" href="fr/data.html" hreflang="fr" lang="fr">Français</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13"/><path d="M13 13h38v9H22v6h7v8h-7v6h29v9H13z"/><circle cx="43" cy="32" r="7.6"/></svg>Étalon</a>
+<nav><a href="rankings.html">Ranking</a><a href="compare.html">Compare</a><a href="engines/index.html">Engines</a><a href="openings.html">Openings</a><a href="next.html">Coming next</a><a href="method.html">Method</a></nav>
+<div class="side"><a href="fr/data.html" hreflang="fr" lang="fr" title="Français">FR</a><button type="button" data-theme-switch hidden aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor"/></svg></button></div></div>
+<div class="rule" aria-hidden="true"></div></header>
 <main>
-<p class="banner" role="note">Unlisted preview. These results are being reviewed by the authors of the engines tested, before their publication, planned on 11 January 2027. The address of this page has been given only to them: please do not share it.</p>
+<div class="banner" role="note">Unlisted preview. These results are being reviewed by the authors of the engines tested, before their publication, planned on 11 January 2027. The address of this page has been given only to them: please do not share it.</div>
+<div class="prose">
 <h1>Data</h1>
 <p class="lede">Everything shown here can be rebuilt identically from the files below and Étalon's code. That code, under the MIT licence, will be made public with the preprint of the article describing the method (<a href="charter.html">charter</a>).</p>
-<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between players).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting. The times under load date from the campaign; load_rest_ms is the time at rest measured in the same days, with the same adapter, to compare them with. older = 1 marks a version replaced by a newer one; frontier counts all versions.</li><li><a href="data/timing/20261221T165449Z-6b5058.json">20261221T165449Z-6b5058.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, complementary.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, complementary.</li></ul>
+<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between players).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting. The times under load date from the campaign; load_rest_ms is the time at rest measured in the same days, with the same adapter, to compare them with. older = 1 marks a version replaced by a newer one; frontier counts all versions.</li><li><a href="data/timing/20261225T074110Z-95b26d.json">20261225T074110Z-95b26d.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, complementary.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, complementary.</li></ul>
 <p>Game records and luck passes will be published with the v1.</p>
 <h2>Licence</h2>
 <p>Étalon's data (files above, game records, luck passes and timings) are published under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> licence: you may reuse them freely, provided you credit Étalon. The code is under the MIT licence. Engines keep their own licences and are not redistributed.</p>
@@ -46,12 +53,13 @@
 python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
     [--timing-load &lt;timing under load&gt; ...] --out site/_site</code></pre>
 
+</div>
 </main>
-<footer><div class="in">
-<p class="links"><a href="changes.html">Versions and corrections</a><a href="glossary.html">Glossary</a><a href="data.html#cite">Cite Étalon</a><a href="engines/index.html#propose">Propose an engine</a><a href="legal.html">Legal notice</a></p>
-<p>A research project by <a href="https://pileofcells.github.io/nicolas-harmand/">Nicolas Harmand</a>, Laboratoire Jean Perrin (Sorbonne Université, CNRS), backgammon player: <a href="https://bgmastersab.com/matchlog?id=2775">BMAB Master M2</a>, French national team 2026.</p>
-<p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0.</p>
-<p>Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>a64252f70efa</code> · timing <code>5e76edc24b7d</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p>
-</div></footer>
+<footer><div class="in"><div class="grid">
+<div><b>Étalon</b><p>A research project by <a href="https://pileofcells.github.io/nicolas-harmand/">Nicolas Harmand</a>, Laboratoire Jean Perrin (Sorbonne Université, CNRS), backgammon player: <a href="https://bgmastersab.com/matchlog?id=2775">BMAB Master M2</a>, French national team 2026.</p>
+<p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0.</p></div>
+<div><b>Results</b><ul><li><a href="rankings.html">Detailed ranking</a></li><li><a href="budgets.html">By thinking time</a></li><li><a href="matches.html">All matches</a></li><li><a href="data.html">Data</a></li></ul></div><div><b>Project</b><ul><li><a href="method.html">Method</a></li><li><a href="charter.html">Charter</a></li><li><a href="news.html">News</a></li><li><a href="changes.html">Versions and corrections</a></li><li><a href="glossary.html">Glossary</a></li></ul></div><div><b>Take part</b><ul><li><a href="engines/index.html#propose">Propose an engine</a></li><li><a href="data.html#cite">Cite Étalon</a></li><li><a href="legal.html">Legal notice</a></li></ul></div>
+</div><p class="src">Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>50ab3b372e8e</code> · timing <code>d5007c7c00e0</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p></div></footer>
+<script src="etalon.js" defer></script>
 </body>
 </html>

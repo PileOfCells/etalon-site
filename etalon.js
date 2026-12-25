@@ -1,13 +1,13 @@
-/* Étalon : menu des versions, classements recalculés et graphe interactif.
+/* Étalon : graphe interactif, menu des versions, comparaisons, tri des tableaux et thème.
  *
  * Sans ce script, les pages restent complètes : tableaux et graphe des versions actuelles, dessinés
- * par site/build.py. Avec lui, le lecteur ajoute ou retire des versions, et le graphe répond au
- * survol, au toucher et au clavier. Aucune ressource extérieure, aucun envoi : le choix des versions
- * reste dans le navigateur, le temps de la visite (sessionStorage).
+ * par site/build.py. Avec lui, le lecteur ajoute ou retire des versions, compare deux réglages, et le
+ * graphe répond au survol, au toucher et au clavier. Aucune ressource extérieure, aucun envoi : le
+ * choix des versions (sessionStorage) et du thème (localStorage) reste dans le navigateur.
  *
  * Les données viennent du bloc JSON « etalon-data » de la page. Les textes aussi : ce fichier n'en
- * contient aucun. Les calculs (rangs, frontière) suivent les mêmes règles que build.py ;
- * tests/test_site.py compare les deux.
+ * contient aucun. Les calculs (rangs, frontière, comparaisons) suivent les mêmes règles que
+ * build.py ; tests/test_site.py compare les deux.
  */
 (function (global) {
   "use strict";
@@ -65,7 +65,7 @@
     return fr.map((p, i) => {
       const x = m.get(p), g = i ? m.diff(p, fr[i - 1]) : null;
       return {
-        p, cells: [x.label, x.tt, num(d, x.v, 2, true),
+        p, cells: [x.label, x.tt, x.vt,
           i ? num(d, x.v - m.get(fr[i - 1]).v, 2, true) : "\u2014",
           g ? `[${num(d, g[0], 2, true)}${d.sep}${num(d, g[1], 2, true)}]` : "\u2014",
           g ? num(d, g[2], 2) : "\u2014", g ? (g[0] > 0 ? t.yes : t.no) : ""],
@@ -73,12 +73,88 @@
     });
   }
 
+  /** Fonction de répartition de la loi normale, à 1e-7 près (Abramowitz et Stegun, 26.2.17). */
+  function normal(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const tail = 0.3989422804014327 * Math.exp((-z * z) / 2) * t
+      * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - tail : tail;
+  }
+
+  /** Deux réglages comparés, textes déjà mis en forme (même calcul que gabarits/pages/comparer.py).
+   *  ahead : chance, en %, que p ait marqué plus de points que q après chaque nombre de parties. */
+  function duel(m, p, q, sessions) {
+    const d = m.data, t = d.t, a = m.get(p), b = m.get(q), x = m.diff(p, q), gap = a.v - b.v;
+    const same = !!x && x[0] === 0 && x[1] === 0;           // deux versions au jeu identique : ni écart ni intervalle
+    const verdict = !x ? "" : same ? t.same : x[0] > 0 ? t.clear.replace("{a}", a.label)
+      : x[1] < 0 ? t.clear.replace("{a}", b.label) : t.close;
+    return {
+      gap: same ? "0" : num(d, gap, 2, true), ci: x && !same ? `[${num(d, x[0], 2, true)}${d.sep}${num(d, x[1], 2, true)}]` : "\u2014", verdict,
+      time: [a.tt || "\u2014", b.tt || "\u2014"], ahead: sessions.map((n) => Math.round(100 * normal((gap * Math.sqrt(n)) / d.sd))),
+    };
+  }
+
   if (typeof module === "object" && module.exports) {
-    module.exports = { model, ranks, frontier, frontierRows, rankText };
+    module.exports = { model, ranks, frontier, frontierRows, rankText, duel, num };
     return;
   }
 
-  // ------------------------------------------------------------------ page
+  // ------------------------------------------------------------------ toutes les pages : thème, tri
+
+  const root = document.documentElement;
+  document.querySelectorAll("[data-theme-switch]").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      const now = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = now === "dark" ? "light" : "dark";
+      try { localStorage.setItem("etalon-theme", root.dataset.theme); } catch (err) { /* le choix vaut pour cette page */ }
+    });
+  });
+
+  for (const table of document.querySelectorAll("table[data-sort]")) {
+    const body = table.tBodies[0], first = [...body.rows];
+    const heads = [...table.tHead.rows[0].cells];
+    heads.forEach((th, i) => {
+      if (!first.some((r) => r.cells[i] && r.cells[i].dataset.v !== undefined)) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.append(...th.childNodes);
+      th.append(b);
+      b.addEventListener("click", () => {
+        const was = th.getAttribute("aria-sort");
+        const to = was === "descending" ? "ascending" : "descending";
+        const value = (r) => (r.cells[i].dataset.v === undefined ? null : Number(r.cells[i].dataset.v));
+        heads.forEach((h) => h.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", to);
+        const k = to === "descending" ? -1 : 1;
+        body.append(...[...body.rows].sort((r, q) => {
+          const x = value(r), y = value(q);
+          return x === null || y === null ? (x === null) - (y === null) : k * (x - y);
+        }));
+      });
+    });
+  }
+
+  // Sur un téléphone, le menu défile : l'onglet de la page doit se voir.
+  const tab = document.querySelector(".top nav [aria-current]");
+  if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.offsetLeft - 60;
+
+  /** Une bascule : n boutons, un seul enfoncé. */
+  function segment(box, choose) {
+    const buttons = [...box.querySelectorAll("button")];
+    box.hidden = false;
+    buttons.forEach((b, i) => b.addEventListener("click", () => {
+      buttons.forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      choose(i);
+    }));
+  }
+
+  document.querySelectorAll("[data-lead]").forEach((box) => {
+    const lists = box.querySelectorAll("ol");
+    segment(box.querySelector(".seg"), (i) => lists.forEach((l, k) => { l.hidden = k !== i; }));
+  });
+
+  // ------------------------------------------------------------------ pages avec des données
 
   const source = document.getElementById("etalon-data");
   if (!source) return;
@@ -93,7 +169,15 @@
     if (known.length) shown = new Set(known);
   } catch (err) { /* stockage indisponible : versions par défaut */ }
 
-  const visible = () => D.players.filter((x) => shown.has(x.e)).map((x) => x.p);
+  // Sur la page d'un moteur, ce moteur est toujours sur le graphe, même si sa version est ancienne.
+  const held = (document.querySelector("[data-focus]") || { dataset: {} }).dataset.focus;
+  if (held) shown.add(held);
+  // Page Comparer : les versions actuelles, et les deux réglages choisis, quelle que soit leur version.
+  let extra = new Set();
+  if (document.querySelector("[data-compare]")) shown = new Set(defaults);
+
+  const seen = (x) => shown.has(x.e) || extra.has(x.p);
+  const visible = () => D.players.filter(seen).map((x) => x.p);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   function el(tag, attrs, ...children) {
@@ -121,8 +205,8 @@
   }
 
   function icon(e) {
-    const s = el("span", { class: "ico", "aria-hidden": "true" });
-    s.innerHTML = `<svg viewBox="0 0 16 16" width="16" height="16">${mark(e.shape, 8, 8, "mark")}</svg>`;
+    const s = el("span", { class: `ico fam-${e.family}${e.older ? " old" : ""}`, "aria-hidden": "true" });
+    s.innerHTML = `<svg viewBox="0 0 16 16">${mark(e.shape, 8, 8, "mark")}</svg>`;
     return s;
   }
 
@@ -143,12 +227,12 @@
           changed(place);
         });
         boxes.set(e.id, box);
-        f.append(el("label", { class: `fam-${e.family}` }, box, icon(e), el("span", {}, e.name)));
+        f.append(el("label", {}, box, icon(e), el("span", {}, e.name)));
       }
       return f;
     };
     const reset = el("button", { type: "button", class: "reset" }, T.reset);
-    reset.addEventListener("click", () => { shown = new Set(defaults); changed(place); });
+    reset.addEventListener("click", () => { shown = new Set(held ? [...defaults, held] : defaults); changed(place); });
     const box = el("details", { class: "picker" },
       el("summary", {}, el("span", {}, T.versions), count),
       el("div", { class: "panel" },
@@ -163,9 +247,9 @@
       count.textContent = T.count.replace("{n}", shown.size).replace("{m}", D.engines.length);
       for (const [e, b] of boxes) {
         b.checked = shown.has(e);
-        b.disabled = shown.size === 1 && shown.has(e);      // il en reste toujours une
+        b.disabled = e === held || (shown.size === 1 && shown.has(e));      // il en reste toujours une
       }
-      reset.disabled = shown.size === defaults.length && defaults.every((e) => shown.has(e));
+      reset.disabled = [...shown].every((e) => e === held || defaults.includes(e)) && defaults.every((e) => shown.has(e));
     });
   }
 
@@ -197,7 +281,7 @@
     }
     for (const body of document.querySelectorAll("table[data-frontier] tbody")) {
       body.replaceChildren(...frontierRows(M, ps).map(({ p, cells }) => el("tr", {}, ...cells.map((c, i) =>
-        i === 0 ? el("td", { class: `key fam-${M.engine(M.get(p).e).family}` }, el("span", { class: "dot" }), c)
+        i === 0 ? el("td", { class: "key" }, icon(M.engine(M.get(p).e)), c)
           : el("td", { class: i < 6 ? "n" : null }, c)))));
     }
   }
@@ -206,7 +290,7 @@
 
   const ruler = document.createElement("canvas").getContext("2d");
   function textWidth(s, weight) {
-    ruler.font = `${weight || 400} 12px system-ui, -apple-system, "Segoe UI", sans-serif`;
+    ruler.font = `${weight || 620} 13px Archivo, system-ui, sans-serif`;
     return ruler.measureText(s).width;
   }
 
@@ -238,23 +322,25 @@
   }
 
   function buildChart(card) {
-    const zoom = card.dataset.chart === "zoom";
     const plot = card.querySelector(".plot"), legend = card.querySelector("ul.legend");
     const uid = `c-${card.dataset.chart}`;
     const tip = el("div", { class: "tip", "aria-hidden": "true" });
+    // Mis en avant au repos : le moteur de la page, ou les deux réglages comparés.
+    let rest = card.dataset.focus ? { e: card.dataset.focus, p: null } : null;
+    let zoom = card.dataset.chart === "zoom";
     let points = [], svg = null, width = 0, pinned = null, active = null;
     plot.classList.remove("static");
 
     function draw() {
       width = Math.round(plot.clientWidth);
       if (!width) return;
-      const narrow = width < 620;
-      const W = width, H = narrow ? 400 : Math.max(430, Math.min(500, Math.round(W / 2)));
-      const L = narrow ? 34 : 62, R = narrow ? 12 : 26, TOP = narrow ? 34 : 36, B = narrow ? 46 : 52;
+      const narrow = width < 560;
+      const W = width, H = narrow ? 380 : Math.max(420, Math.min(540, Math.round(W * 0.57)));
+      const L = narrow ? 32 : 44, R = narrow ? 8 : 14, TOP = 34, B = 50;
       // L'échelle compte toutes les versions mesurées : ajouter une version ne déplace pas les autres.
       const anchor = M.get(D.anchor);
       const all = D.players.filter((x) => x.c !== null && (!zoom || x.v >= anchor.v));
-      const pts = all.filter((x) => shown.has(x.e)).sort((a, b) => a.c - b.c);
+      const pts = all.filter(seen).sort((a, b) => a.c - b.c);
       const lg = Math.log10;
       const lo = Math.floor(lg(Math.min(...all.map((x) => x.c)) / 1.5));
       const hi = Math.ceil(lg(Math.max(...all.map((x) => x.c)) * 1.5));
@@ -270,37 +356,39 @@
 
       for (let v = Math.ceil(ylo / step) * step; v <= yhi + 1e-9; v += step) {
         const zero = Math.abs(v) < 1e-9;
-        out.push(`<line class="${zero ? "axis" : "grid"}" x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/>`,
-          `<text class="tick" x="${L - 7}" y="${f(Y(v) + 4)}" text-anchor="end">${num(D, zero ? 0 : v, step < 1 ? 1 : 0, !zero)}</text>`);
+        out.push(`<line class="${zero ? "zero" : "grid"}" x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/>`,
+          `<text class="tick" x="${L - 8}" y="${f(Y(v) + 4)}" text-anchor="end">${num(D, zero ? 0 : v, step < 1 ? 1 : 0, !zero)}</text>`);
       }
+      // L'axe des temps est une règle graduée, à l'échelle logarithmique.
       const every = (W - L - R) / (hi - lo) < 52 ? 2 : 1;
+      const budgets = D.budgets.map(([b]) => b);
       for (let k = lo; k <= hi; k++) {
-        const c = 10 ** k, x = f(X(c));
+        const c = 10 ** k, x = X(c), big = budgets.includes(c);
         const lab = c >= 1000 ? `${num(D, c / 1000, 0)}\u202fs` : `${num(D, c, Math.max(0, -k))}\u202fms`;
-        out.push(`<line class="axis" x1="${x}" x2="${x}" y1="${H - B}" y2="${H - B + 5}"/>`);
-        if ((k - lo) % every === 0) out.push(`<text class="tick" x="${x}" y="${H - B + 18}" text-anchor="middle">${lab}</text>`);
+        if (k > lo && k < hi) out.push(`<line class="${big ? "budget" : "grid"}" x1="${f(x)}" x2="${f(x)}" y1="${TOP}" y2="${H - B}"/>`);
+        out.push(`<line class="axis" x1="${f(x)}" x2="${f(x)}" y1="${H - B}" y2="${H - B + 9}"/>`);
+        if ((every === 1 || (hi - k) % every === 0) && !(narrow && k === lo)) {
+          out.push(`<text class="${big ? "budget-label" : "tick"}" x="${f(x)}" y="${H - B + 24}" text-anchor="${k === lo ? "start" : k === hi ? "end" : "middle"}">${lab}</text>`);
+        }
+        if (k < hi) for (let n = 2; n < 10; n++) out.push(`<line class="minor" x1="${f(X(n * c))}" x2="${f(X(n * c))}" y1="${H - B}" y2="${H - B + (n === 5 ? 6 : 4)}"/>`);
       }
-      D.budgets.forEach(([b, lab]) => {
-        if (!(lo < lg(b) && lg(b) <= hi)) return;
-        out.push(`<line class="budget" x1="${f(X(b))}" x2="${f(X(b))}" y1="${TOP - 8}" y2="${H - B}"/>`);
-        if (!narrow) out.push(`<text class="budget-label" x="${f(X(b) + 4)}" y="${TOP - 12}">\u2264 ${lab}</text>`);
-      });
       out.push(`<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`,
-        `<text class="axis-title" x="${f((L + W - R) / 2)}" y="${H - 8}" text-anchor="middle">${esc(narrow ? T.x_short : T.x)}</text>`,
-        narrow ? `<text class="axis-title" x="2" y="14">${esc(T.y)}</text>`
-          : `<text class="axis-title" transform="translate(15 ${f((TOP + H - B) / 2)}) rotate(-90)" text-anchor="middle">${esc(T.y)}</text>`);
+        `<text class="axis-title" x="${W - R}" y="${H - 5}" text-anchor="end">${esc(T.x_short)}</text>`,
+        `<text class="axis-title" x="0" y="14">${esc(T.y)}</text>`);
+      if (!zoom) out.push(`<text class="zero-label" x="${W - R}" y="${f(Y(0) + 16)}" text-anchor="end">${esc(T.zero)}</text>`);
 
       const front = frontier(M, visible()).filter((p) => pts.some((x) => x.p === p)).map(M.get);
       if (front.length) {
-        out.push(`<path class="frontier" d="M${f(X(front[0].c))},${f(Y(front[0].v))}${front.slice(1)
-          .map((x) => ` H${f(X(x.c))} V${f(Y(x.v))}`).join("")} H${W - R}"/>`);
+        const path = `M${f(X(front[0].c))},${f(Y(front[0].v))}${front.slice(1).map((x) => ` H${f(X(x.c))} V${f(Y(x.v))}`).join("")} H${W - R}`;
+        out.unshift(`<path class="under" d="${path} V${H - B} H${f(X(front[0].c))} Z"/>`);
+        out.push(`<path class="frontier" d="${path}"/>`);
       }
 
       const xy = new Map(pts.map((x) => [x.p, [X(x.c), Y(x.v)]]));
       const around = (list) => list.map((x) => { const [a, b] = xy.get(x.p); return [a - 7, b - 7, a + 7, b + 7]; });
       const whisk = (list) => list.filter((x) => x.lo !== null).map((x) => [X(x.c) - 1, Y(x.hi), X(x.c) + 1, Y(x.lo)]);
-      const bounds = [L, TOP - 6, W - 4, H - B];
-      const byEngine = D.engines.filter((e) => shown.has(e.id)).map((e) => ({ e, list: pts.filter((x) => x.e === e.id) }))
+      const bounds = [L, TOP - 12, W - 2, H - B];
+      const byEngine = D.engines.map((e) => ({ e, list: pts.filter((x) => x.e === e.id) }))
         .filter((g) => g.list.length);
 
       // Ligne qui relie les réglages d'un même moteur : visible seulement au survol.
@@ -310,12 +398,17 @@
             .map((x) => xy.get(x.p).map(f).join(",")).join(" ")}"/>`);
         }
       }
+      const duo = rest && rest.set ? pts.filter((x) => rest.set.includes(x.p)) : [];
+      if (duo.length === 2) {
+        const [[a, b], [c, d]] = duo.map((x) => xy.get(x.p));
+        out.push(`<line class="duo" data-duo x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`);
+      }
       const rk = ranks(M, visible());
       pts.forEach((x, i) => {
         const e = M.engine(x.e), [a, b] = xy.get(x.p);
-        out.push(`<g class="pt fam-${e.family}" data-p="${esc(x.p)}" data-e="${esc(x.e)}" role="img" tabindex="${i ? -1 : 0}" aria-label="${esc(x.tip)}">`,
+        out.push(`<g class="pt fam-${e.family}${e.older ? " old" : ""}" data-p="${esc(x.p)}" data-e="${esc(x.e)}" role="img" tabindex="${i ? -1 : 0}" aria-label="${esc(x.tip)}">`,
           x.lo !== null && x.hi > x.lo ? `<line class="whisker" x1="${f(a)}" x2="${f(a)}" y1="${f(Y(x.lo))}" y2="${f(Y(x.hi))}"/>` : "",
-          `<circle class="halo" cx="${f(a)}" cy="${f(b)}" r="11"/>`, mark(e.shape, a, b, "mark", narrow ? 1 : 1.1), "</g>");
+          `<circle class="halo" cx="${f(a)}" cy="${f(b)}" r="11"/>`, mark(e.shape, a, b, "mark", narrow ? 1.1 : 1.35), "</g>");
       });
 
       const text = (p, s, cls, extra) => `<text class="${cls}" x="${f(p.x)}" y="${f(p.y)}"${extra || ""}>${esc(s)}</text>`;
@@ -339,26 +432,36 @@
         }
       }
 
+      const said = [];
+      for (const x of duo) {                                  // les deux réglages comparés, nommés en entier
+        const [a, b] = xy.get(x.p);
+        const p = placeLabel(a, b, textWidth(x.label), bounds, said, duo.map((z) => xy.get(z.p)), [around(duo), around(pts)], 8);
+        if (!p) continue;
+        said.push(p.box);
+        out.push(text(p, x.label, "own", " data-duo"));
+      }
+
       plot.innerHTML = `<svg class="pareto live" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-labelledby="${uid}">`
         + `<title id="${uid}">${esc(zoom ? T.title_zoom : T.title)}</title>${out.join("")}</svg>`;
       svg = plot.firstElementChild;
       plot.append(tip);
       points = pts.map((x) => ({ x, at: xy.get(x.p), node: svg.querySelector(`[data-p="${CSS.escape(x.p)}"]`), rank: rk[x.p], front: front.includes(x) }));
-      if (pinned && !shown.has(pinned.e)) pinned = null;
-      active = null;
-      activate(pinned);
+      if (pinned && !points.some((q) => q.x.e === pinned.e && (!pinned.p || q.x.p === pinned.p))) pinned = null;
+      activate(pinned, true);
     }
 
     // Mise en avant : ``what`` = {e: moteur, p: réglage ou null} ; null rend le graphe à l'état de repos.
-    function activate(what) {
-      if (active && what && active.e === what.e && active.p === what.p) return;
-      if (!active && !what) return showTip(null);
+    function activate(asked, force) {
+      const what = asked && points.some((q) => q.x.e === asked.e && (!asked.p || q.x.p === asked.p)) ? asked : rest;
+      if (!force && (active === what || (active && what && !what.set && active.e === what.e && active.p === what.p))) return;
       active = what;
+      const set = what && what.set;
+      const lit = (n) => (set ? "duo" in n.dataset || set.includes(n.dataset.p) : n.dataset.e === what.e);
       svg.classList.toggle("focus", !!what);
-      svg.querySelectorAll("[data-e]").forEach((n) => n.classList.toggle("on", !!what && n.dataset.e === what.e));
+      svg.querySelectorAll("[data-e], [data-duo]").forEach((n) => n.classList.toggle("on", !!what && lit(n)));
       points.forEach((q) => q.node.classList.toggle("cur", !!what && q.x.p === what.p));
       legend.querySelectorAll("button").forEach((b) => {
-        b.classList.toggle("off", !!what && b.dataset.e !== what.e);
+        b.classList.toggle("off", !!what && (set ? !set.some((p) => M.get(p).e === b.dataset.e) : b.dataset.e !== what.e));
         b.setAttribute("aria-pressed", String(!!pinned && b.dataset.e === pinned.e));
       });
       showTip(what && what.p ? points.find((q) => q.x.p === what.p) : null);
@@ -366,9 +469,7 @@
 
     function pin(what) {
       pinned = what;
-      active = null;
-      if (what) activate(what);
-      else { active = {}; activate(null); }
+      activate(what, true);
       tip.classList.toggle("held", !!(what && what.p));
     }
 
@@ -450,21 +551,74 @@
     });
 
     function buildLegend() {
-      const items = D.engines.filter((e) => shown.has(e.id) && points.some((q) => q.x.e === e.id)).map((e) => {
+      const items = D.engines.filter((e) => points.some((q) => q.x.e === e.id)).map((e) => {
         const b = el("button", { type: "button", "data-e": e.id, "aria-pressed": "false" }, icon(e), e.name);
         b.addEventListener("pointerenter", (ev) => { if (ev.pointerType !== "touch" && !pinned) activate({ e: e.id, p: null }); });
         b.addEventListener("pointerleave", () => { if (!pinned) activate(null); });
         b.addEventListener("focus", () => { if (!pinned && b.matches(":focus-visible")) activate({ e: e.id, p: null }); });
         b.addEventListener("blur", () => { if (!pinned) activate(null); });
         b.addEventListener("click", () => pin(pinned && pinned.e === e.id && !pinned.p ? null : { e: e.id, p: null }));
-        return el("li", { class: `fam-${e.family}` }, b);
+        return el("li", {}, b);
       });
       const key = legend.querySelector(".key-frontier");
       legend.replaceChildren(...items, ...(key ? [key] : []));
     }
 
+    const seg = card.querySelector("[data-zoom]");
+    if (seg) segment(seg, (i) => { zoom = i === 1; pinned = null; render(); });
+
+    function render() { draw(); buildLegend(); activate(pinned, true); }
     new ResizeObserver(() => { if (Math.round(plot.clientWidth) !== width) draw(); }).observe(plot);
-    return () => { draw(); buildLegend(); activate(pinned); };
+    return {
+      render, activate: (what) => { if (!pinned) activate(what); },
+      /** Met deux réglages en avant, et les montre même si leur version est ancienne. */
+      pair(a, b) { extra = new Set([a, b]); rest = { set: [a, b] }; pinned = null; render(); },
+    };
+  }
+
+  // ------------------------------------------------------------------ comparaison
+
+  /** Deux listes de réglages : le même des deux côtés les échange. ``done`` reçoit la nouvelle paire.
+   *  Renvoie une fonction qui impose une paire. */
+  function buildPair(selects, start, done) {
+    let now = start;
+    const show = () => {
+      selects.forEach((s, i) => {
+        s.value = now[i];
+        const old = s.parentNode.querySelector(".ico");
+        if (old) old.replaceWith(icon(M.engine(M.get(now[i]).e)));
+      });
+      done(now);
+    };
+    selects.forEach((s, i) => s.addEventListener("change", () => {
+      const other = 1 - i;
+      if (s.value === now[other]) now = now.map((_, k) => now[1 - k]);
+      else now = now.map((p, k) => (k === i ? s.value : p));
+      show();
+    }));
+    show();
+    return (pair) => { now = pair; show(); };
+  }
+
+  const percent = (n) => (D.lang === "fr" ? `${n}\u202f%` : `${n}%`);
+  const pairHash = ([a, b]) => `#a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`;
+
+  function buildDuel(box) {
+    const selects = [...box.querySelectorAll("select[data-side]")];
+    const q = (name) => box.querySelector(`[data-${name}]`);
+    const ahead = q("ahead"), open = q("open");
+    box.querySelector(".pickers").hidden = false;
+    box.querySelector(".pair").hidden = true;
+    buildPair(selects, selects.map((s) => s.value), (now) => {
+      const two = (cell, values) => cell.replaceChildren(...values.map((v, i) => el("span", {}, icon(M.engine(M.get(now[i]).e)), el("b", {}, v))));
+      const x = duel(M, now[0], now[1], [Number(ahead.dataset.ahead)]);
+      q("gap").textContent = x.gap;
+      q("verdict").textContent = x.verdict;
+      q("ci").textContent = x.ci;
+      two(q("time"), x.time);
+      two(ahead, [x.ahead[0], 100 - x.ahead[0]].map(percent));
+      open.href = open.href.split("#")[0] + pairHash(now);
+    });
   }
 
   // ------------------------------------------------------------------ mise en route
@@ -474,7 +628,19 @@
   function refresh() {
     pickers.forEach((u) => u());
     updateTables();
-    charts.forEach((draw) => draw());
+    charts.forEach((c) => c.render());
   }
   refresh();
+  document.querySelectorAll("[data-duel]").forEach(buildDuel);
+  document.querySelectorAll("[data-lead] a[data-p]").forEach((a) => {
+    const what = { e: M.get(a.dataset.p).e, p: a.dataset.p };
+    a.addEventListener("pointerenter", (ev) => { if (ev.pointerType !== "touch") charts.forEach((c) => c.activate(what)); });
+    a.addEventListener("pointerleave", () => charts.forEach((c) => c.activate(null)));
+    a.addEventListener("focus", () => { if (a.matches(":focus-visible")) charts.forEach((c) => c.activate(what)); });
+    a.addEventListener("blur", () => charts.forEach((c) => c.activate(null)));
+  });
+  global.Etalon = { M, duel, ranks, rankText, num, el, icon, percent, buildPair, pairHash, charts };     // pour comparer.js
+
+  // Les étiquettes sont placées d'après la largeur des mots : on redessine quand la police est là.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => charts.forEach((c) => c.render()));
 })(this);

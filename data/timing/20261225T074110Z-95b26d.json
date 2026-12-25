@@ -1,11 +1,13 @@
 {
- "plan_id": "20261221T165449Z-6b5058",
+ "plan_id": "20261225T074110Z-95b26d",
  "mode": "composé",
- "label": "21 décembre : bilan au repos du 20 décembre (cc7bfa) ; onze joueurs remesurés au repos le 21 (83a3f0) : adaptateurs de gammonNet et d'Open Sage corrigés, joueurs très rapides mesurés dans des processus neufs",
- "created_utc": "2026-12-21T16:54:49.823415+00:00",
+ "label": "25 décembre : bilan du 23 (b72a99) plus le 4 plis et le 3T d'Open Sage 3.3 (89815f) ; témoins à moins de 0,6 % de leur valeur publiée, qui ne la remplacent pas",
+ "created_utc": "2026-12-25T07:41:10.851051+00:00",
  "composed_from": [
   "20261220T084437Z-cc7bfa",
-  "20261221T162319Z-83a3f0"
+  "20261221T162319Z-83a3f0",
+  "20261223T022252Z-a01f66",
+  "20261225T012638Z-89815f"
  ],
  "table": {
   "gammonnet:instant": {
@@ -341,6 +343,251 @@
    "timing_ids": [
     "20261220T214217Z-f38079",
     "20261220T215220Z-2d05ff"
+   ]
+  },
+  "opensage33:1T": {
+   "means_ms": [
+    138.7391449575,
+    138.71187206349998
+   ],
+   "medians_ms": [
+    88.0377045,
+    87.973574
+   ],
+   "null_ms": [
+    0.0043485,
+    0.004218
+   ],
+   "mean_gap": 0.00019659610040612238,
+   "median_gap": 0.0007287089844075479,
+   "concordant": true,
+   "cost_ms": 138.7255085105,
+   "source_plan": "20261223T022252Z-a01f66",
+   "median_ms": 88.00563925,
+   "sampling_se_ms": 3.2637386391513017,
+   "max_ms": 2023.763869,
+   "by_kind_ms": {
+    "checker_play": 198.57671251243096,
+    "cube_offer": 67.39585417714287,
+    "cube_take": 72.44448275641025
+   },
+   "passes": [
+    1,
+    1
+   ],
+   "timing_ids": [
+    "20261223T034303Z-e29f6b",
+    "20261223T034756Z-9b7faf"
+   ]
+  },
+  "opensage33:1ply": {
+   "means_ms": [
+    0.03054796274691358,
+    0.030610152530864198
+   ],
+   "medians_ms": [
+    0.017103166666666666,
+    0.017116345679012344
+   ],
+   "null_ms": [
+    0.004338,
+    0.004319
+   ],
+   "mean_gap": 0.002033737752321285,
+   "median_gap": 0.0007702630132508457,
+   "concordant": true,
+   "cost_ms": 0.03057905763888889,
+   "source_plan": "20261223T022252Z-a01f66",
+   "median_ms": 0.017109756172839503,
+   "sampling_se_ms": 0.0008081974179671367,
+   "max_ms": 0.5968998518518518,
+   "by_kind_ms": {
+    "checker_play": 0.045661742406156926,
+    "cube_offer": 0.012636374377425043,
+    "cube_take": 0.013144498575498577
+   },
+   "passes": [
+    81,
+    81
+   ],
+   "timing_ids": [
+    "20261223T035512Z-7b8189",
+    "20261223T035533Z-7400e8"
+   ]
+  },
+  "opensage33:2T": {
+   "means_ms": [
+    1141.8153713435,
+    1139.297790928
+   ],
+   "medians_ms": [
+    785.725823,
+    781.591418
+   ],
+   "null_ms": [
+    0.004303,
+    0.004148
+   ],
+   "mean_gap": 0.002207326192439228,
+   "median_gap": 0.005275773011164133,
+   "concordant": true,
+   "cost_ms": 1140.55658113575,
+   "source_plan": "20261223T022252Z-a01f66",
+   "median_ms": 783.6586205,
+   "sampling_se_ms": 23.95648359398988,
+   "max_ms": 12788.938107,
+   "by_kind_ms": {
+    "checker_play": 1599.478091482965,
+    "cube_offer": 592.4892205565715,
+    "cube_take": 657.7406906153847
+   },
+   "passes": [
+    1,
+    1
+   ],
+   "timing_ids": [
+    "20261223T022252Z-87e5c6",
+    "20261223T030300Z-4c742a"
+   ]
+  },
+  "opensage33:2ply": {
+   "means_ms": [
+    0.741643512125,
+    0.741998956
+   ],
+   "medians_ms": [
+    0.499067625,
+    0.500038875
+   ],
+   "null_ms": [
+    0.004268,
+    0.004348
+   ],
+   "mean_gap": 0.0004791503109899188,
+   "median_gap": 0.0019442371759166397,
+   "concordant": true,
+   "cost_ms": 0.7418212340625,
+   "source_plan": "20261223T022252Z-a01f66",
+   "median_ms": 0.49955325,
+   "sampling_se_ms": 0.019801264603585327,
+   "max_ms": 19.751946,
+   "by_kind_ms": {
+    "checker_play": 1.0444669219613258,
+    "cube_offer": 0.3792767,
+    "cube_take": 0.4483148301282051
+   },
+   "passes": [
+    4,
+    4
+   ],
+   "timing_ids": [
+    "20261223T035457Z-3a9e51",
+    "20261223T035504Z-127010"
+   ]
+  },
+  "opensage33:3T": {
+   "means_ms": [
+    5128.504490779999,
+    5132.808469181
+   ],
+   "medians_ms": [
+    3556.366122,
+    3550.597137
+   ],
+   "null_ms": [
+    0.004218,
+    0.004253
+   ],
+   "mean_gap": 0.0008388747946377877,
+   "median_gap": 0.001623473990158615,
+   "concordant": true,
+   "cost_ms": 5130.6564799805,
+   "source_plan": "20261225T012638Z-89815f",
+   "median_ms": 3553.4816295,
+   "sampling_se_ms": 120.90240275597748,
+   "max_ms": 68607.689684,
+   "by_kind_ms": {
+    "checker_play": 7078.3954237458565,
+    "cube_offer": 2840.8790495971425,
+    "cube_take": 2266.8297788589744
+   },
+   "passes": [
+    1,
+    1
+   ],
+   "timing_ids": [
+    "20261225T012638Z-fd4c02",
+    "20261225T042734Z-594b4c"
+   ]
+  },
+  "opensage33:3ply": {
+   "means_ms": [
+    7.4506682595,
+    7.444311923000001
+   ],
+   "medians_ms": [
+    4.1689155,
+    4.1585415
+   ],
+   "null_ms": [
+    0.004288,
+    0.004348
+   ],
+   "mean_gap": 0.0008534870704248126,
+   "median_gap": 0.002491516918069865,
+   "concordant": true,
+   "cost_ms": 7.44749009125,
+   "source_plan": "20261223T022252Z-a01f66",
+   "median_ms": 4.1637284999999995,
+   "sampling_se_ms": 0.25418664624449394,
+   "max_ms": 197.617456,
+   "by_kind_ms": {
+    "checker_play": 11.011059192909759,
+    "cube_offer": 3.1635499645714287,
+    "cube_take": 4.329837948717949
+   },
+   "passes": [
+    1,
+    1
+   ],
+   "timing_ids": [
+    "20261223T035249Z-de120a",
+    "20261223T035334Z-ea241b"
+   ]
+  },
+  "opensage33:4ply": {
+   "means_ms": [
+    128.39756404899998,
+    128.8733082765
+   ],
+   "medians_ms": [
+    72.4285235,
+    72.891606
+   ],
+   "null_ms": [
+    0.0041775,
+    0.004218
+   ],
+   "mean_gap": 0.0036983916849950803,
+   "median_gap": 0.006373273979225276,
+   "concordant": true,
+   "cost_ms": 128.63543616275,
+   "source_plan": "20261225T012638Z-89815f",
+   "median_ms": 72.66006475,
+   "sampling_se_ms": 6.453991268177676,
+   "max_ms": 9907.786804,
+   "by_kind_ms": {
+    "checker_play": 185.3878491151013,
+    "cube_offer": 60.67909790742857,
+    "cube_take": 72.96044916666666
+   },
+   "passes": [
+    1,
+    1
+   ],
+   "timing_ids": [
+    "20261225T072839Z-1b3510",
+    "20261225T073312Z-d35bae"
    ]
   },
   "opensage3:1T": {
